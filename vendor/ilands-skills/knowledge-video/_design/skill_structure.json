@@ -1,0 +1,174 @@
+{
+  "artifact_type": "skill_structure",
+  "skill_name": "knowledge-host-video",
+  "target_root": "skills/knowledge-host-video",
+  "kind": "composition_skill",
+  "file_plan": [
+    {
+      "path": "SKILL.md",
+      "purpose": "Thin root controller declaring 4 phases / 4 artifacts / user confirmation discipline / artifact protocol table / entry modes (topic-driven vs script-driven).",
+      "action": "create"
+    },
+    {
+      "path": "schemas/artifact_contract.json",
+      "purpose": "Contract for four user-visible slots; production_config / script / storyboard use verify, final uses verify_and_promote.",
+      "action": "create"
+    },
+    {
+      "path": "schemas/production_config.schema.json",
+      "purpose": "Phase 01 single + markdown; the six-suite configuration (topic / language / host_persona / host_character_url / voice_id / voice_vendor / visual_style / aspect_ratio) lives on content[0] additionalProperties. BGM is not in this schema; Phase 04 Step 4.1 decides it and writes to final.content[0].bgm_urls.",
+      "action": "create"
+    },
+    {
+      "path": "schemas/script.schema.json",
+      "purpose": "Phase 02 single + markdown; fact_inventory / script_body / marker_density / input_mode (topic_driven / script_driven) live on content[0].",
+      "action": "create"
+    },
+    {
+      "path": "schemas/storyboard.schema.json",
+      "purpose": "Phase 03 list (index_prefix='Segment') + horizontal card + is_segment=true. Each card carries segment_number / category / duration, accurate decimal SRT-based cutting, provider_request_duration debug field, provider_params, acquisition_path variants, screenshot_params, references[] with element_id in {keyframe, image1...N, audio1, asset1}, text, video_url, and redundant voiceover_url + corrected_srt_url.",
+      "action": "create"
+    },
+    {
+      "path": "schemas/final.schema.json",
+      "purpose": "Phase 04 single + video + is_segment=false; primary field video_url, with voiceover_url / subtitle_url / bgm_urls[] / quality_tier / created_at on content[0] additionalProperties. promotable=true.",
+      "action": "create"
+    },
+    {
+      "path": "templates/production_config.minimum.json",
+      "purpose": "Minimum valid production_config example with six-suite placeholders; BGM is not in this schema.",
+      "action": "create"
+    },
+    {
+      "path": "templates/script.minimum.json",
+      "purpose": "Minimum valid script example with fact_inventory + body + marker placeholders.",
+      "action": "create"
+    },
+    {
+      "path": "templates/storyboard.minimum.json",
+      "purpose": "Minimum valid storyboard example with 3 segment cards from different categories.",
+      "action": "create"
+    },
+    {
+      "path": "templates/final.minimum.json",
+      "purpose": "Minimum valid final example.",
+      "action": "create"
+    },
+    {
+      "path": "phases/01-production-config/PHASE.md",
+      "purpose": "Phase 01 entry: bind topic / language / host / voice / visual_style / aspect_ratio six-suite + Step 1.3 host-image sub-gate + Step 1.4 voice sample sub-gate + Step 1.8 write/verify/user confirmation. BGM is not in Phase 01.",
+      "action": "create"
+    },
+    {
+      "path": "phases/02-script/PHASE.md",
+      "purpose": "Phase 02 entry: dual modes (topic-driven research+draft / script-driven enhance+annotate) + write/verify/user confirmation step.",
+      "action": "create"
+    },
+    {
+      "path": "phases/03-storyboard/PHASE.md",
+      "purpose": "Phase 03 entry: TTS -> ASR + corrected SRT -> 3 batch structure: batch A cuts segments with subtitle/duration/tags/service/reference placeholders and user gate 1; batch B subagents prep audio slices, generate keyframes, write prompts, register Seedance real-person assets, compute provider_request_duration, and patch references/text/provider_params with user gate 2; batch C subagents generate video and post-process trim to exact duration plus references-driven audio replacement, then patch compose-ready video_url with user gate 3.",
+      "action": "create"
+    },
+    {
+      "path": "phases/04-final/PHASE.md",
+      "purpose": "Phase 04 entry: Step 4.1 multidimensional decision sub-gate (optional visual layer + audio dimensions BGM/SFX/Stinger/AMB in any combination), concat compose-ready segments, optional PIP host avatar, create-subtitles burned captions, Step 4.5 branches by user plan (custom music-gen BGM loop-trim, add-audio-cues subset/full library search, or custom+library combined mix), social copy, write/verify/user confirmation, promote final. Phase 03 already handles trim and voiceover mux at per-segment post-processing, so Phase 04 no longer trims or muxes.",
+      "action": "create"
+    },
+    {
+      "path": "docs/composition_structure.md",
+      "purpose": "Video composition discipline for this skill: host VO-led + b-roll + AI visual segment boundaries, distinguished from pure vlog / narrative drama / pure newsread, with no hard runtime binding.",
+      "action": "create"
+    },
+    {
+      "path": "docs/script_methodology.md",
+      "purpose": "6-ACT as soft guidance, not hard enforcement; fact density rules; banned openings; per-vendor marker syntax for ElevenLabs / MiniMax.",
+      "action": "create"
+    },
+    {
+      "path": "docs/storyboard_methodology.md",
+      "purpose": "3-batch discipline (A cut / B prep / C generate + three user gates), three segment categories, exact decimal SRT duration cuts, references-driven model, provider_params shapes in batch A vs B, service-selection priority, 6 acquisition_path variants, ken_burns, PIP, per-segment post-processing, execution modes, fallback, and three-layer web capture.",
+      "action": "create"
+    },
+    {
+      "path": "docs/script_input_mode.md",
+      "purpose": "Phase 02 entry modes: Mode A (topic -> research -> draft) vs Mode B (user script -> parse -> annotate / suggest -> no forced 6-ACT restructure).",
+      "action": "create"
+    },
+    {
+      "path": "_design/skill_brief.json",
+      "purpose": "Phase 1 bookkeeping snapshot.",
+      "action": "keep"
+    },
+    {
+      "path": "_design/skill_structure.json",
+      "purpose": "Phase 2 bookkeeping snapshot (this file), also read by validator layout_plan_cross_check.",
+      "action": "keep"
+    }
+  ],
+  "artifact_slots": [
+    "production_config",
+    "script",
+    "storyboard",
+    "final"
+  ],
+  "terminal_slots": [
+    "final"
+  ],
+  "completion_done_when": [
+    "slot_verified(production_config)",
+    "slot_verified(script)",
+    "slot_verified(storyboard)",
+    "slot_promoted(final)"
+  ],
+  "validation_plan": [
+    "Parse SKILL.md frontmatter (name / description / metadata.kind / artifact-contract path).",
+    "Parse schemas/artifact_contract.json plus 4 schema_ref files plus 4 template JSON files.",
+    "Audit all .md files: future dl skill commands do not appear on the execution path; dl artifact write / finalize / validate include --contract; dl artifact patch-json omits --contract and only uses set / merge / append / delete operations.",
+    "create-skill validator protocol_compliance must pass: all 4 user_visible slots satisfy wrapper / slot const / layout_type / component_type / detail protocol.",
+    "create-skill validator layout_plan_cross_check must pass: the 4 artifact_layout_plan entries match their schemas."
+  ],
+  "runtime_boundaries": [
+    "Approval / checkpoint / publish / budget / lens-specific confirmation UX is handled by the outer runtime; this skill only declares which slots are checkpoints.",
+    "Runtime reload / activation is handled by the Pi runtime.",
+    "Concrete downstream tool parameter catalogs (external-research / tts / audio-transcription / image-generation / video-generation / lipsync / media-download / location-exploration / remotion / ffmpeg / search-audio / search-voice / search-visual-style / music-generation) are owned by their sub-skill docs. This skill only names them and does not restate their parameter catalogs. pi-mono has no create-voice dependency for this skill.",
+    "Final publishing to YouTube / TikTok / Reels, etc. is outside this skill."
+  ],
+  "artifact_layout_plan": [
+    {
+      "slot": "production_config",
+      "display_name": "Video Baseline Configuration",
+      "layout_type": "single",
+      "primary_component_type": "markdown",
+      "is_segment": false,
+      "notes": "The six-suite configuration (topic / language / host / voice / visual_style / aspect_ratio) is a configuration summary document that users can review item by item. Markdown table is more readable than form and avoids display_type single-value limits. Structured fields live on content[0] additionalProperties and downstream phases read the JSON directly. BGM is not in this slot; it is moved to Phase 04 Step 4.1 and finally written to final.content[0].bgm_urls."
+    },
+    {
+      "slot": "script",
+      "display_name": "Script and Fact Inventory",
+      "layout_type": "single",
+      "primary_component_type": "markdown",
+      "is_segment": false,
+      "notes": "Fact Inventory + marker-embedded script body as one document. input_mode (topic_driven / script_driven), fact_inventory, script_body, marker_count, and suggested_revisions for Mode B live on content[0] additionalProperties."
+    },
+    {
+      "slot": "storyboard",
+      "display_name": "Storyboard",
+      "layout_type": "list",
+      "layout_config": {
+        "index_prefix": "Segment"
+      },
+      "primary_component_type": "card",
+      "card_variant": "horizontal",
+      "is_segment": true,
+      "notes": "Ordered video segments with clickable media_player cards: list (index_prefix='Segment') + horizontal card + is_segment=true (detail.variant='media_player'). Each card uses title=segment role label, subtitle=corresponding voiceover text slice, text=full provider_params prompt, tags=[category, service, duration] with status signals such as 'video gen pending', media.type=video, and video_url=segment video URL. voiceover_url / corrected_srt_url are redundantly carried through additionalProperties on each card so Phase 04 can read either card."
+    },
+    {
+      "slot": "final",
+      "display_name": "Final Video",
+      "layout_type": "single",
+      "primary_component_type": "video",
+      "is_segment": false,
+      "notes": "Single final video: single + video + is_segment=false. video_url / thumbnail_url / title / duration are protocol fields; voiceover_url / subtitle_url / bgm_urls[] / aspect_ratio / quality_tier / created_at / meta.social_copy / meta.notes live on content[0] additionalProperties. After Phase 04 user confirmation, finalize verify_and_promote."
+    }
+  ]
+}

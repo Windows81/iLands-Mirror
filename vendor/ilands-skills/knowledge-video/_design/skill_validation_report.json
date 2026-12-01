@@ -1,0 +1,46 @@
+{
+  "artifact_type": "skill_validation_report",
+  "skill_name": "knowledge-host-video",
+  "target_root": "skills/knowledge-host-video",
+  "status": "pass",
+  "checks": {
+    "frontmatter": true,
+    "artifact_contract": true,
+    "schemas": true,
+    "templates": true,
+    "protocol_compliance": true
+  },
+  "unsupported_command_audit": {
+    "current_pi_execution_path_clean": true,
+    "future_section_present": true,
+    "findings": []
+  },
+  "artifact_contract_usage": {
+    "write_finalize_validate_calls_include_contract": true,
+    "patch_json_uses_supported_operations": true,
+    "patch_json_omits_contract": true,
+    "findings": []
+  },
+  "protocol_compliance": {
+    "all_user_visible_slots_match_protocol": true,
+    "slots_checked": [
+      "production_config",
+      "script",
+      "storyboard",
+      "final"
+    ],
+    "findings": []
+  },
+  "layout_plan_cross_check": {
+    "ran": true,
+    "ok": true,
+    "findings": [],
+    "note": "_design/skill_structure.json is consistent with the 4 slot schemas for layout_type / component_type / card_variant / is_segment <-> detail.variant."
+  },
+  "terminal_source_package_promoted": false,
+  "issues": [],
+  "warnings": [
+    "This environment did not have a dl CLI capable of dl artifact write/finalize, so the skill_source_package promotion step was not actually executed. Bookkeeping artifacts (skill_brief / skill_structure / skill_source_package / skill_validation_report) were written as JSON files under _design, following the existing screenplay-shortform convention. After runtime loads the new skill, it can optionally run dl artifact finalize --slot=skill_source_package --mode=verify_and_promote."
+  ],
+  "validated_at": "2026-05-11T00:00:00Z"
+}

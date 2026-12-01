@@ -1,0 +1,143 @@
+{
+  "artifact_type": "skill_source_package",
+  "skill_name": "knowledge-host-video",
+  "target_root": "skills/knowledge-host-video",
+  "changed_files": [
+    {
+      "path": "skills/knowledge-host-video/SKILL.md",
+      "action": "created",
+      "summary": "Root controller: 4 phases / 4 artifacts / user confirmation discipline / artifact protocol table / entry-mode selection."
+    },
+    {
+      "path": "skills/knowledge-host-video/schemas/artifact_contract.json",
+      "action": "created",
+      "summary": "Contract for four user-visible slots; final is the only promotable slot."
+    },
+    {
+      "path": "skills/knowledge-host-video/schemas/production_config.schema.json",
+      "action": "created",
+      "summary": "Phase 01 single+markdown; six-suite fields live on content[0]. BGM is not in Phase 01 and moved to Phase 04 Step 4.1."
+    },
+    {
+      "path": "skills/knowledge-host-video/schemas/script.schema.json",
+      "action": "created",
+      "summary": "Phase 02 single+markdown; input_mode + fact_inventory + script_body + suggested_revisions live on content[0]."
+    },
+    {
+      "path": "skills/knowledge-host-video/schemas/storyboard.schema.json",
+      "action": "created",
+      "summary": "Phase 03 list with index_prefix='Segment', horizontal cards, and is_segment=true."
+    },
+    {
+      "path": "skills/knowledge-host-video/schemas/final.schema.json",
+      "action": "created",
+      "summary": "Phase 04 single+video with is_segment=false; promotable."
+    },
+    {
+      "path": "skills/knowledge-host-video/templates/production_config.minimum.json",
+      "action": "created",
+      "summary": "Minimum valid production_config template."
+    },
+    {
+      "path": "skills/knowledge-host-video/templates/script.minimum.json",
+      "action": "created",
+      "summary": "Minimum valid script template."
+    },
+    {
+      "path": "skills/knowledge-host-video/templates/storyboard.minimum.json",
+      "action": "created",
+      "summary": "Minimum valid storyboard template with 3 segment cards from different categories."
+    },
+    {
+      "path": "skills/knowledge-host-video/templates/final.minimum.json",
+      "action": "created",
+      "summary": "Minimum valid final template."
+    },
+    {
+      "path": "skills/knowledge-host-video/phases/01-production-config/PHASE.md",
+      "action": "created",
+      "summary": "Phase 01 entry: six-suite binding + Step 1.3 host-image sub-gate + Step 1.4 voice sample sub-gate + Step 1.8 write/verify/user confirmation. BGM is not in Phase 01."
+    },
+    {
+      "path": "skills/knowledge-host-video/phases/02-script/PHASE.md",
+      "action": "created",
+      "summary": "Phase 02 entry: dual modes (topic_driven / script_driven) + write/verify/user confirmation step."
+    },
+    {
+      "path": "skills/knowledge-host-video/phases/03-storyboard/PHASE.md",
+      "action": "created",
+      "summary": "Phase 03 entry: TTS + ASR + SRT proofread, then 3 batch structure: A cuts segments with user gate 1, B prep subagents realize references/text/prompt with user gate 2, C subagents generate video and post-process references-driven audio replacement with user gate 3."
+    },
+    {
+      "path": "skills/knowledge-host-video/phases/04-final/PHASE.md",
+      "action": "created",
+      "summary": "Phase 04 entry: Step 4.1 multidimensional decision sub-gate (optional visual layer + audio dimensions BGM/SFX/Stinger/AMB in any combination), concat compose-ready segments, optional PIP, subtitles via create-subtitles, Step 4.5 branches by user plan (custom music-gen, add-audio-cues subset/full set, or combined mix), verify/user confirmation/promote final. Phase 03 already handles trim and voiceover mux, so Phase 04 no longer trims or muxes."
+    },
+    {
+      "path": "skills/knowledge-host-video/docs/composition_structure.md",
+      "action": "created",
+      "summary": "Composition discipline for voice-over + b-roll + AI visuals; boundaries with other video skills; no hard runtime limit."
+    },
+    {
+      "path": "skills/knowledge-host-video/docs/script_methodology.md",
+      "action": "created",
+      "summary": "Fact density, banned openings, and per-vendor native marker syntax for ElevenLabs / MiniMax."
+    },
+    {
+      "path": "skills/knowledge-host-video/docs/storyboard_methodology.md",
+      "action": "created",
+      "summary": "Three segment routes + provider_params shapes + service priority + 6 acquisition_path routes, including browser_screenshot via browser-use for X / Reddit / news / data dashboards, plus ken_burns, PIP, fallback, and three web-capture layers."
+    },
+    {
+      "path": "skills/knowledge-host-video/docs/script_input_mode.md",
+      "action": "created",
+      "summary": "Mode A vs Mode B decisions and flow; Mode B does not force a 6-ACT restructure."
+    },
+    {
+      "path": "skills/knowledge-host-video/_design/skill_brief.json",
+      "action": "created",
+      "summary": "Phase 1 bookkeeping snapshot."
+    },
+    {
+      "path": "skills/knowledge-host-video/_design/skill_structure.json",
+      "action": "created",
+      "summary": "Phase 2 bookkeeping snapshot read by validator layout_plan_cross_check."
+    }
+  ],
+  "frontmatter": {
+    "name": "knowledge-host-video",
+    "description": "Produces a host voice-over-driven knowledge explainer video composed of host lip-sync segments + b-roll material + AI-generated visuals, end-to-end across 4 verified artifacts under a mandatory user-confirmation gate between every phase.",
+    "metadata_kind": "composition_skill",
+    "artifact_contract": "schemas/artifact_contract.json"
+  },
+  "resource_layout": {
+    "schemas": [
+      "schemas/artifact_contract.json",
+      "schemas/production_config.schema.json",
+      "schemas/script.schema.json",
+      "schemas/storyboard.schema.json",
+      "schemas/final.schema.json"
+    ],
+    "templates": [
+      "templates/production_config.minimum.json",
+      "templates/script.minimum.json",
+      "templates/storyboard.minimum.json",
+      "templates/final.minimum.json"
+    ],
+    "docs": [
+      "docs/composition_structure.md",
+      "docs/script_methodology.md",
+      "docs/storyboard_methodology.md",
+      "docs/script_input_mode.md"
+    ],
+    "scripts": [],
+    "phases": [
+      "phases/01-production-config/PHASE.md",
+      "phases/02-script/PHASE.md",
+      "phases/03-storyboard/PHASE.md",
+      "phases/04-final/PHASE.md"
+    ]
+  },
+  "activation_note": "All source files were created. Runtime reload / activation is handled by the Pi runtime and is outside this skill completion boundary. Bookkeeping artifacts (skill_brief / skill_structure / skill_source_package / skill_validation_report) were written as JSON files under _design. This environment did not have a dl CLI capable of dl artifact write/finalize; by the existing screenplay-shortform convention, _design/skill_structure.json is used for validator layout_plan_cross_check.",
+  "source_ready": true
+}

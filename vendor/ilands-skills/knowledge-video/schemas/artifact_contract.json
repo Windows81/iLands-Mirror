@@ -1,0 +1,81 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "KnowledgeVideoArtifactContract",
+  "description": "Schema-light artifact contract for the autonomous knowledge-video composition skill. Slots are declared for lifecycle ordering and terminal-promotion gating; per-slot payloads are intentionally permissive (no schema_ref) so each phase can persist the natural JSON it produces. Pass --contract on writes/finalize; strict per-field validation is deliberately omitted.",
+  "skill": "knowledge-video",
+  "slots": {
+    "production_config": {
+      "display_name": "Production Config",
+      "content_type": "application/json",
+      "produced_in": "Phase 01",
+      "consumed_by": ["Phase 02", "Phase 03", "Phase 09", "Phase 10"],
+      "promotable": false,
+      "user_visible": true
+    },
+    "script": {
+      "display_name": "Script",
+      "content_type": "application/json",
+      "produced_in": "Phase 02",
+      "consumed_by": ["Phase 03", "Phase 04"],
+      "promotable": false,
+      "user_visible": true
+    },
+    "voiceover": {
+      "display_name": "Voiceover",
+      "content_type": "application/json",
+      "produced_in": "Phase 03",
+      "consumed_by": ["Phase 04", "Phase 06", "Phase 09"],
+      "promotable": false,
+      "user_visible": true
+    },
+    "segments_plan": {
+      "display_name": "Segments Plan",
+      "content_type": "application/json",
+      "produced_in": "Phase 04",
+      "consumed_by": ["Phase 05", "Phase 06", "Phase 07"],
+      "promotable": false,
+      "user_visible": true
+    },
+    "keyframes": {
+      "display_name": "Keyframes",
+      "content_type": "application/json",
+      "produced_in": "Phase 05",
+      "consumed_by": ["Phase 07"],
+      "promotable": false,
+      "user_visible": true
+    },
+    "audio_slices": {
+      "display_name": "Audio Slices",
+      "content_type": "application/json",
+      "produced_in": "Phase 06",
+      "consumed_by": ["Phase 07"],
+      "promotable": false,
+      "user_visible": false
+    },
+    "segments_pipeline": {
+      "display_name": "Segments Pipeline",
+      "content_type": "application/json",
+      "produced_in": "Phase 07/08",
+      "consumed_by": ["Phase 09"],
+      "promotable": false,
+      "user_visible": true,
+      "mutable_during": ["Phase 08"]
+    },
+    "compose": {
+      "display_name": "Composed Video",
+      "content_type": "application/json",
+      "produced_in": "Phase 09",
+      "consumed_by": ["Phase 10"],
+      "promotable": true,
+      "user_visible": true
+    },
+    "final": {
+      "display_name": "Final Video",
+      "content_type": "application/json",
+      "produced_in": "Phase 10",
+      "consumed_by": [],
+      "promotable": true,
+      "user_visible": true
+    }
+  }
+}

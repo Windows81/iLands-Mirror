@@ -1,0 +1,39 @@
+{
+  "artifact_type": "skill_brief",
+  "problem": "Build a host-voice-over-led knowledge explainer video end to end, from project setup through composition, with b-roll and AI visuals interleaved across four verified artifacts: production_config, script, storyboard, and final. Each step must land before the user and receive confirmation before the workflow advances. Support two entry modes: starting from a topic with research and script drafting, or starting from a user-provided script that the skill parses, enhances, and presents back for confirmation.",
+  "trigger_cases": [
+    "The user wants a knowledge explainer video driven by host voice-over plus b-roll / AI video inserts, and wants each major deliverable (visual configuration, script, storyboard, final video) reviewed before advancing.",
+    "The user already has a knowledge-video script and wants the skill to check fact density, rhythm, pause/emotion markers, and segmentation, while avoiding forced restructuring into a fixed 6-ACT format.",
+    "The agent starts a knowledge explainer from scratch and needs an SOP that enforces host VO + b-roll + AI-generated visual segment discipline without a hard 3-5 minute runtime bound.",
+    "The user wants an existing knowledge-video SOP converted into a workflow where every artifact is shown before deciding whether to proceed to the next step."
+  ],
+  "target_runtime": {
+    "name": "Pi",
+    "pi_safe_fallback": true,
+    "notes": "This skill maintains four user-visible slots through dl artifact. After each phase completes, the slot is verified, the real artifact content is presented to the user, and explicit confirmation is required before the next phase. The runtime owns the actual approval UX; the skill only declares which artifacts are checkpoints."
+  },
+  "output_boundary": "Verified production_config + verified script + verified storyboard + promoted final, including video_url / subtitle_url / voiceover_url / bgm_urls / quality_tier. Publishing, scheduling, and long-term hosting are outside this skill.",
+  "source_inputs": [
+    "User topic with at least one concrete fact / number / named entity: Mode A.",
+    "User-provided full script: Mode B, parsed into an enhanced script artifact for user confirmation.",
+    "Optional user choices: language, host appearance, voice, visual style, aspect ratio, and BGM source."
+  ],
+  "non_goals": [
+    "Hard runtime limits such as 3-5 minutes.",
+    "Forcing user scripts into a fixed 6-ACT structure.",
+    "Approval / checkpoint / publish / budget policy.",
+    "Runtime reload / activation.",
+    "Video types outside the knowledge voice-over + b-roll + AI visual composition pattern, such as drama shorts, narrative scripts, feature films, vlogs, and talent-edit videos.",
+    "Final publishing to external platforms."
+  ],
+  "failure_policy": {
+    "minimum_viable_deliverable": "final",
+    "ladder": [
+      "retry",
+      "alternate",
+      "degrade",
+      "partial_finalize",
+      "emit_failure_metadata"
+    ]
+  }
+}

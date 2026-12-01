@@ -1,0 +1,37 @@
+{
+    "schemaVersion": 1,
+    "adapterImplementedHarnesses": [
+        "claude-code",
+        "codex",
+        "openclaw",
+        "hermes",
+        "pi"
+    ],
+    "managedRuntimeHarnesses": ["claude-code", "codex"],
+    "windowsExternalRuntimeVersions": {
+        "openclaw": "2026.8.1",
+        "hermes": "0.20.5"
+    },
+    "targets": {
+        "darwin-arm64": {
+            "targetHarnesses": ["claude-code", "codex", "openclaw", "hermes", "pi"],
+            "certifiedHarnesses": ["claude-code", "codex", "openclaw", "hermes", "pi"]
+        },
+        "darwin-x64": {
+            "targetHarnesses": ["claude-code", "codex", "openclaw", "hermes", "pi"],
+            "certifiedHarnesses": ["claude-code", "codex", "openclaw", "hermes", "pi"]
+        },
+        "linux-arm64": {
+            "targetHarnesses": ["claude-code", "codex", "openclaw", "hermes", "pi"],
+            "certifiedHarnesses": ["claude-code", "codex", "openclaw", "hermes", "pi"]
+        },
+        "linux-x64": {
+            "targetHarnesses": ["claude-code", "codex", "openclaw", "hermes", "pi"],
+            "certifiedHarnesses": ["claude-code", "codex", "openclaw", "hermes", "pi"]
+        },
+        "win32-x64": {
+            "targetHarnesses": ["claude-code", "codex"],
+            "certifiedHarnesses": ["claude-code", "codex"]
+        }
+    }
+}

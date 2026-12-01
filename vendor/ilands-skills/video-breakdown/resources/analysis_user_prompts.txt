@@ -1,0 +1,10 @@
+# User prompt templates for per-shot analysis
+# Agent MUST use one of these templates and substitute {scene_id} and {duration}.
+# The dimension subset is encoded into the system-prompt portion (assembled from the
+# Dimension Menu in analysis_system_prompt.txt based on dialogue), not here.
+
+## Chinese (default)
+分析第{scene_id}个镜头，时长{duration}秒。请用中文输出所有值。
+
+## English
+Analyze shot #{scene_id}, duration {duration}s. Output all values in English.

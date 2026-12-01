@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "platform/workflow_progress.schema.json",
+  "title": "WorkflowProgress",
+  "description": "Platform-canonical workflow progress artifact. Written by multi-phase composition skills to the reserved slot `__workflow_progress` so long-running workflows have first-class declarative progress state across runtime turns and resumptions. Required fields kept to a strict minimum (`skill` only) — baseline 13 exposed that LLMs truncate long bash JSON with literal `...` placeholders when >200 chars, so the writable surface is deliberately narrow. `last_updated_at` defaults to the DB row's `updated_at` when omitted (see runtime loader). `phases_completed` defaults to `[]` when omitted. `current_phase` defaults to `null`.",
+  "type": "object",
+  "required": [
+    "skill"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Canonical schema pointer. Recommended value: `platform/workflow_progress.schema.json`."
+    },
+    "skill": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Canonical skill name (frontmatter `name`). Scopes the phase vocabulary — two skills may both use `phase_1` without collision as long as `skill` differs."
+    },
+    "phases_completed": {
+      "type": "array",
+      "description": "Ordered list of phase names the agent has finished. Append-only within a workflow run (phases are never removed; if regression happens, the agent writes a new phase entry to indicate re-entry). Include `final` as the last entry when the workflow is complete.",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "maxItems": 50
+    },
+    "current_phase": {
+      "type": ["string", "null"],
+      "maxLength": 100,
+      "description": "The phase the agent is currently working on, or null if workflow is complete (in which case `phases_completed` should contain `final`)."
+    },
+    "blocked_on": {
+      "type": ["string", "null"],
+      "maxLength": 500,
+      "description": "Free-text reason the agent is paused (e.g. `waiting_for_provider_generate_video`, `awaiting_parent_approval`). Null when the agent is actively progressing."
+    },
+    "last_updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC timestamp (ISO-8601 with trailing Z) of the most recent state transition written by the agent. Used as a staleness indicator."
+    },
+    "last_pause_reason": {
+      "type": "string",
+      "maxLength": 100,
+      "description": "Agent-supplied short reason the workflow was last paused or yielded — e.g. `phase_complete_pacing`, `waiting_for_async_job`, `token_budget_tight`. Free-form but short. Helpful for post-mortem timeline analysis."
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Skill-specific free-form metadata. Kept separate from the canonical fields so schema validation stays strict (`additionalProperties: false`) while skills can stash arbitrary progress bookkeeping (e.g. per-phase timings, model choices).",
+      "additionalProperties": true
+    }
+  }
+}

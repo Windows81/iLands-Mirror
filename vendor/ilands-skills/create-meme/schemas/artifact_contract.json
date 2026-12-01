@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CreateMemeArtifactContract",
+  "description": "Terminal artifact contract for create-meme.",
+  "skill": "create-meme",
+  "slots": {
+    "meme_result": {
+      "display_name": "Meme Result",
+      "content_type": "application/json",
+      "produced_in": "Step 5",
+      "consumed_by": [],
+      "promotable": true,
+      "allowed_producers": ["create-meme"],
+      "verification": {
+        "mode": "verify_and_promote",
+        "required_fields": [
+          "meme_url",
+          "source_mode",
+          "caption",
+          "preview_checked",
+          "quality_tier",
+          "created_at"
+        ]
+      },
+      "tags": ["composition", "terminal", "meme"]
+    }
+  },
+  "completion": {
+    "required_slots": ["meme_result"],
+    "terminal_slots": ["meme_result"],
+    "done_when": ["slot_promoted(meme_result)"]
+  },
+  "failure_policy": {
+    "ladder": ["retry", "alternate", "degrade", "partial_finalize", "emit_failure_metadata"],
+    "minimum_viable_deliverable": "meme_result",
+    "partial_success_rules": [
+      "Template captioning may fall back to original generation once.",
+      "A single preview correction pass is allowed before finalization."
+    ]
+  }
+}
